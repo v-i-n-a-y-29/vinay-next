@@ -75,13 +75,22 @@ export function ProjectCard({
         ))}
       </ul>
 
-      {isExpanded && (
-        <ul className="relative z-10 flex list-disc flex-col gap-1 pl-4 text-small text-muted">
-          {project.points.map((pt) => (
-            <li key={pt}>{pt}</li>
-          ))}
-        </ul>
-      )}
+      <div
+        aria-hidden={!isExpanded}
+        className={`relative z-10 grid transition-[grid-template-rows,opacity] duration-300 ease-out ${
+          isExpanded
+            ? "grid-rows-[1fr] opacity-100"
+            : "grid-rows-[0fr] opacity-0"
+        }`}
+      >
+        <div className="overflow-hidden">
+          <ul className="flex list-disc flex-col gap-1 pt-1 pl-4 text-small text-muted">
+            {project.points.map((pt) => (
+              <li key={pt}>{pt}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
 
       <div className="relative z-10 mt-auto flex flex-wrap items-center justify-between gap-3 pt-1">
         <div className="flex flex-wrap gap-x-3 gap-y-1">
@@ -127,4 +136,3 @@ export function ProjectCard({
     </article>
   );
 }
-

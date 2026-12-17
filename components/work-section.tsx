@@ -59,7 +59,7 @@ export function WorkSection() {
         </div>
       </div>
 
-      <div className="grid gap-5 sm:grid-cols-2">
+      <div className="grid items-start gap-5 sm:grid-cols-2">
         {filteredProjects.map((project) => (
           <ProjectCard
             key={project.id}

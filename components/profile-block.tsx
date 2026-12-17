@@ -27,11 +27,12 @@ export function ProfileBlock({
         />
         <div className="absolute inset-[9.17%] overflow-hidden rounded-full bg-surface-2 grayscale transition-[filter,transform] duration-300 ease-out group-hover/photo:scale-[1.03] group-hover/photo:grayscale-0">
           <Image
-            src="/profile.jpg"
+            src="/profile2.jpeg"
             alt="Vinay Semwal, full-stack & AI developer"
             fill
-            sizes={compact ? "148px" : "167px"}
-            className="object-cover object-[50%_25%]"
+            quality={95}
+            sizes="(max-width: 1024px) 240px, 256px"
+            className="object-cover object-center"
             priority
           />
         </div>

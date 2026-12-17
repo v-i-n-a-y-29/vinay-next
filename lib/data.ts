@@ -107,7 +107,6 @@ export const projects: Project[] = [
       "Engineered full-stack platform with React & Node.js, serving 5+ REST endpoints with MongoDB persistence.",
       "Integrated Gemini API for resume-to-job fit analysis, match score, tailored questions & day-wise prep plan.",
       "Built PDF ingestion pipeline using Multer & pdf-parse to extract text and generate complete reports in under 20s.",
-      "Designed secure JWT auth with bcrypt password hashing and cookie-based session handling across protected routes.",
     ],
     tech: ["React", "Node.js", "Express", "MongoDB", "Gemini API"],
     links: {
