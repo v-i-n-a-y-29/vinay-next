@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type MouseEvent } from "react";
+import { flushSync } from "react-dom";
 import { chapters, type ChapterId } from "@/components/nav-config";
 import { MobileBottomNav, MobileHeader } from "@/components/mobile-nav";
 import { Sidebar } from "@/components/sidebar";
@@ -62,12 +63,48 @@ export default function Portfolio() {
     };
   }, []);
 
-  function toggleTheme() {
+  function toggleTheme(e: MouseEvent<HTMLButtonElement>) {
     const next = theme === "dark" ? "light" : "dark";
-    setTheme(next);
-    document.documentElement.classList.remove("dark", "light");
-    document.documentElement.classList.add(next);
-    localStorage.setItem("theme", next);
+    const apply = () => {
+      flushSync(() => setTheme(next));
+      document.documentElement.classList.remove("dark", "light");
+      document.documentElement.classList.add(next);
+      localStorage.setItem("theme", next);
+    };
+
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    if (!document.startViewTransition || reduceMotion) {
+      apply();
+      return;
+    }
+
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = rect.left + rect.width / 2;
+    const y = rect.top + rect.height / 2;
+    const endRadius = Math.hypot(
+      Math.max(x, window.innerWidth - x),
+      Math.max(y, window.innerHeight - y)
+    );
+
+    const transition = document.startViewTransition(apply);
+    transition.ready.then(() => {
+      document.documentElement.animate(
+        {
+          clipPath: [
+            `circle(0px at ${x}px ${y}px)`,
+            `circle(${endRadius}px at ${x}px ${y}px)`,
+          ],
+        },
+        {
+          duration: 550,
+          easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+          pseudoElement: "::view-transition-new(root)",
+        }
+      );
+    });
   }
 
   return (

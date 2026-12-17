@@ -1,10 +1,11 @@
+import type { MouseEvent } from "react";
 import Image from "next/image";
 import { ArrowUpRight, Mail, MapPin, Moon, Sparkles, Sun } from "lucide-react";
 import { socials } from "@/lib/data";
 
 interface ProfileBlockProps {
   theme: "dark" | "light";
-  onToggleTheme: () => void;
+  onToggleTheme: (e: MouseEvent<HTMLButtonElement>) => void;
   compact?: boolean;
 }
 

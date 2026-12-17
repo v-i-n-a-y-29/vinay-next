@@ -1,9 +1,10 @@
+import type { MouseEvent } from "react";
 import { Mail, Moon, Sun } from "lucide-react";
 import { chapters, type ChapterId } from "@/components/nav-config";
 
 interface MobileHeaderProps {
   theme: "dark" | "light";
-  onToggleTheme: () => void;
+  onToggleTheme: (e: MouseEvent<HTMLButtonElement>) => void;
 }
 
 export function MobileHeader({ theme, onToggleTheme }: MobileHeaderProps) {

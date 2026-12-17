@@ -1,9 +1,10 @@
+import type { MouseEvent } from "react";
 import { tldrPoints } from "@/lib/data";
 import { ProfileBlock } from "@/components/profile-block";
 
 interface OverviewSectionProps {
   theme: "dark" | "light";
-  onToggleTheme: () => void;
+  onToggleTheme: (e: MouseEvent<HTMLButtonElement>) => void;
 }
 
 export function OverviewSection({

@@ -1,10 +1,11 @@
+import type { MouseEvent } from "react";
 import { chapters, socialItems, type ChapterId } from "@/components/nav-config";
 import { ProfileBlock } from "@/components/profile-block";
 
 interface SidebarProps {
   active: ChapterId;
   theme: "dark" | "light";
-  onToggleTheme: () => void;
+  onToggleTheme: (e: MouseEvent<HTMLButtonElement>) => void;
 }
 
 export function Sidebar({ active, theme, onToggleTheme }: SidebarProps) {
