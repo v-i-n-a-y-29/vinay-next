@@ -1,5 +1,6 @@
 "use client";
 
+import { motion } from "motion/react";
 import { ArrowUpRight, ChevronDown } from "lucide-react";
 import type { Project } from "@/lib/data";
 import { TechIcon } from "@/components/tech-icon";
@@ -18,8 +19,16 @@ export function ProjectCard({
   const primaryHref = project.links.live || project.links.code;
 
   return (
-    <article className="group/card relative flex flex-col gap-3 rounded-[14px] border border-border bg-surface p-5 transition-[background-color,border-color,box-shadow] duration-200 hover:border-line hover:shadow-[var(--card-shadow)]">
-      <div className="flex items-center gap-2.5">
+    <motion.article
+      layout
+      initial={{ opacity: 0, scale: 0.97 }}
+      animate={{ opacity: 1, scale: 1 }}
+      exit={{ opacity: 0, scale: 0.97 }}
+      transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+      className="group/card relative flex flex-col gap-3 rounded-[14px] border border-border bg-surface p-5 transition-[background-color,border-color,box-shadow] duration-200 hover:border-line hover:shadow-[var(--card-shadow)]"
+    >
+
+      <div className="relative z-10 flex items-center gap-2.5">
         <span
           aria-hidden="true"
           className="flex size-8 shrink-0 items-center justify-center rounded-[8px] border border-border bg-surface-2 text-small-strong text-text"
@@ -50,8 +59,12 @@ export function ProjectCard({
         />
       </div>
 
-      <p className="text-label text-subtle">{project.categoryLabel}</p>
-      <p className="text-small text-muted">{project.description}</p>
+      <p className="relative z-10 text-label text-subtle">
+        {project.categoryLabel}
+      </p>
+      <p className="relative z-10 text-small text-muted">
+        {project.description}
+      </p>
 
       <ul
         aria-label="Tech stack"
@@ -61,7 +74,7 @@ export function ProjectCard({
           <li key={t}>
             <span
               tabIndex={0}
-              className="group/tech relative flex size-7 items-center justify-center rounded-[8px] text-muted outline-none transition-colors duration-150 hover:bg-surface-2 hover:text-text focus-visible:bg-surface-2 focus-visible:text-text focus-visible:outline-2 focus-visible:outline-brand-x"
+              className="group/tech relative flex size-7 items-center justify-center rounded-[8px] text-muted outline-none transition-[color,background-color,transform] duration-150 hover:-translate-y-0.5 hover:bg-surface-2 hover:text-text focus-visible:bg-surface-2 focus-visible:text-text focus-visible:outline-2 focus-visible:outline-brand-x"
             >
               <TechIcon name={t} />
               <span
@@ -133,6 +146,6 @@ export function ProjectCard({
           />
         </button>
       </div>
-    </article>
+    </motion.article>
   );
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { motion } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
 import { socials } from "@/lib/data";
 
@@ -60,8 +61,12 @@ export function GitHubHeatmap() {
   }, []);
 
   return (
-    <section
+    <motion.section
       aria-labelledby="github-activity"
+      initial={{ opacity: 0, y: 12 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-40px" }}
+      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
       className="flex flex-col gap-3.5 rounded-[14px] border border-border bg-surface p-5"
     >
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
@@ -124,6 +129,6 @@ export function GitHubHeatmap() {
         ))}
         <span>More</span>
       </div>
-    </section>
+    </motion.section>
   );
 }

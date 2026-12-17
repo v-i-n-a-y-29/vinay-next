@@ -1,11 +1,18 @@
+"use client";
+
+import { motion } from "motion/react";
 import { GraduationCap } from "lucide-react";
 import { education, experiences } from "@/lib/data";
 
 export function ExperienceSection() {
   return (
-    <section
+    <motion.section
       id="experience"
       aria-labelledby="exp-heading"
+      initial={{ opacity: 0, y: 12 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-40px" }}
+      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
       className="flex scroll-mt-20 flex-col gap-1"
     >
       <div className="flex items-center justify-between gap-4">
@@ -81,6 +88,6 @@ export function ExperienceSection() {
           </li>
         ))}
       </ul>
-    </section>
+    </motion.section>
   );
 }

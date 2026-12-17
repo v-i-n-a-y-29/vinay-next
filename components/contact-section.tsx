@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { motion } from "motion/react";
 import { Github, Linkedin, Mail, Send } from "lucide-react";
 import emailjs from "@emailjs/browser";
 import { socials } from "@/lib/data";
@@ -34,9 +35,13 @@ export function ContactSection() {
   }
 
   return (
-    <section
+    <motion.section
       id="contact"
       aria-labelledby="cta-title"
+      initial={{ opacity: 0, y: 12 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-40px" }}
+      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
       className="flex scroll-mt-20 flex-col gap-4 rounded-[14px] border border-border bg-surface p-6 sm:p-7"
     >
       <p className="text-label text-subtle">06 / Hiring or collaborating?</p>
@@ -60,7 +65,7 @@ export function ContactSection() {
           href={socials.linkedin}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex shrink-0 items-center gap-[7px] rounded-[9px] border border-border py-[9px] pr-[15px] pl-[13px] text-small-strong whitespace-nowrap text-text transition-colors duration-200 hover:border-line hover:bg-surface-2 active:scale-[0.97]"
+          className="inline-flex shrink-0 items-center gap-[7px] rounded-[9px] bg-brand py-[9px] pr-[15px] pl-[13px] text-small-strong whitespace-nowrap text-on-brand transition-[filter,transform,box-shadow] duration-200 hover:brightness-110 hover:shadow-[0_0_0_4px_color-mix(in_srgb,var(--brand)_22%,transparent)] active:scale-[0.97]"
         >
           <Linkedin size={14} />
           LinkedIn
@@ -69,7 +74,7 @@ export function ContactSection() {
           href={socials.github}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex shrink-0 items-center gap-[7px] rounded-[9px] bg-brand py-[9px] pr-[15px] pl-[13px] text-small-strong whitespace-nowrap text-on-brand transition-[filter,transform,box-shadow] duration-200 hover:brightness-110 hover:shadow-[0_0_0_4px_color-mix(in_srgb,var(--brand)_22%,transparent)] active:scale-[0.97]"
+          className="inline-flex shrink-0 items-center gap-[7px] rounded-[9px] border border-border py-[9px] pr-[15px] pl-[13px] text-small-strong whitespace-nowrap text-text transition-colors duration-200 hover:border-line hover:bg-surface-2 active:scale-[0.97]"
         >
           <Github size={14} />
           GitHub
@@ -127,6 +132,6 @@ export function ContactSection() {
           )}
         </div>
       </form>
-    </section>
+    </motion.section>
   );
 }

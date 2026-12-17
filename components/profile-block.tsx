@@ -1,5 +1,8 @@
+"use client";
+
 import type { MouseEvent } from "react";
 import Image from "next/image";
+import { AnimatePresence, motion } from "motion/react";
 import { ArrowUpRight, Mail, MapPin, Moon, Sparkles, Sun } from "lucide-react";
 import { socials } from "@/lib/data";
 
@@ -106,7 +109,18 @@ export function ProfileBlock({
             }
             className="flex size-9 shrink-0 items-center justify-center rounded-[9px] border border-border text-text transition-[background-color,border-color,transform] duration-200 hover:border-line hover:bg-surface active:scale-90"
           >
-            {theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.span
+                key={theme}
+                initial={{ rotate: -90, scale: 0.6, opacity: 0 }}
+                animate={{ rotate: 0, scale: 1, opacity: 1 }}
+                exit={{ rotate: 90, scale: 0.6, opacity: 0 }}
+                transition={{ duration: 0.14, ease: "easeOut" }}
+                className="flex items-center justify-center"
+              >
+                {theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
+              </motion.span>
+            </AnimatePresence>
           </button>
         )}
       </div>

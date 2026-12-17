@@ -4,6 +4,7 @@ import { useEffect, useState, type MouseEvent } from "react";
 import { flushSync } from "react-dom";
 import { chapters, type ChapterId } from "@/components/nav-config";
 import { MobileBottomNav, MobileHeader } from "@/components/mobile-nav";
+import { ScrollProgress } from "@/components/scroll-progress";
 import { Sidebar } from "@/components/sidebar";
 import { OverviewSection } from "@/components/overview-section";
 import { WinsSection } from "@/components/wins-section";
@@ -76,7 +77,11 @@ export default function Portfolio() {
       "(prefers-reduced-motion: reduce)"
     ).matches;
 
-    if (!document.startViewTransition || reduceMotion) {
+    const doc = document as Document & {
+      startViewTransition?: (cb: () => void) => { ready: Promise<void> };
+    };
+
+    if (!doc.startViewTransition || reduceMotion) {
       apply();
       return;
     }
@@ -89,7 +94,7 @@ export default function Portfolio() {
       Math.max(y, window.innerHeight - y)
     );
 
-    const transition = document.startViewTransition(apply);
+    const transition = doc.startViewTransition(apply);
     transition.ready.then(() => {
       document.documentElement.animate(
         {
@@ -99,7 +104,7 @@ export default function Portfolio() {
           ],
         },
         {
-          duration: 550,
+          duration: 450,
           easing: "cubic-bezier(0.22, 1, 0.36, 1)",
           pseudoElement: "::view-transition-new(root)",
         }
@@ -109,6 +114,7 @@ export default function Portfolio() {
 
   return (
     <>
+      <ScrollProgress />
       <a
         href="#main"
         className="sr-only z-50 rounded-[9px] bg-brand px-3 py-2 text-small-strong text-on-brand focus:not-sr-only focus:fixed focus:top-3 focus:left-3"

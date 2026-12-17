@@ -1,4 +1,5 @@
 import type { MouseEvent } from "react";
+import { AnimatePresence, motion } from "motion/react";
 import { Mail, Moon, Sun } from "lucide-react";
 import { chapters, type ChapterId } from "@/components/nav-config";
 
@@ -22,7 +23,18 @@ export function MobileHeader({ theme, onToggleTheme }: MobileHeaderProps) {
             title="Toggle theme"
             className="flex size-[34px] shrink-0 items-center justify-center rounded-[9px] border border-border text-text transition-[background-color,border-color,transform] duration-200 hover:border-line hover:bg-surface active:scale-90"
           >
-            {theme === "dark" ? <Sun size={15} /> : <Moon size={15} />}
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.span
+                key={theme}
+                initial={{ rotate: -90, scale: 0.6, opacity: 0 }}
+                animate={{ rotate: 0, scale: 1, opacity: 1 }}
+                exit={{ rotate: 90, scale: 0.6, opacity: 0 }}
+                transition={{ duration: 0.14, ease: "easeOut" }}
+                className="flex items-center justify-center"
+              >
+                {theme === "dark" ? <Sun size={15} /> : <Moon size={15} />}
+              </motion.span>
+            </AnimatePresence>
           </button>
           <a
             href="#contact"
@@ -52,13 +64,20 @@ export function MobileBottomNav({ active }: { active: ChapterId }) {
               <a
                 href={`#${ch.id}`}
                 aria-label={ch.label}
-                className={`flex size-[42px] items-center justify-center rounded-full transition-[color,background-color,transform] duration-200 active:scale-90 ${
-                  isActive
-                    ? "bg-surface-2 text-text"
-                    : "text-muted hover:text-text"
+                className={`relative flex size-[42px] items-center justify-center rounded-full transition-[color,transform] duration-200 active:scale-90 ${
+                  isActive ? "text-text" : "text-muted hover:text-text"
                 }`}
               >
-                <Icon size={18} />
+                {isActive && (
+                  <motion.span
+                    layoutId="mobile-nav-pill"
+                    transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                    className="absolute inset-0 rounded-full bg-surface-2"
+                  />
+                )}
+                <span className="relative z-10">
+                  <Icon size={18} />
+                </span>
               </a>
             </li>
           );

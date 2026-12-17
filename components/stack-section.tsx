@@ -1,11 +1,18 @@
+"use client";
+
+import { motion } from "motion/react";
 import { stackCategories } from "@/lib/data";
 import { TechIcon } from "@/components/tech-icon";
 
 export function StackSection() {
   return (
-    <section
+    <motion.section
       id="stack"
       aria-labelledby="stack-heading"
+      initial={{ opacity: 0, y: 12 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-40px" }}
+      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
       className="flex scroll-mt-20 flex-col gap-3"
     >
       <div className="flex items-center justify-between gap-4">
@@ -27,7 +34,7 @@ export function StackSection() {
               {cat.items.map((item) => (
                 <span
                   key={item}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface py-1 pr-2.5 pl-2 text-small-strong text-muted transition-colors duration-200 hover:border-line hover:text-text"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface py-1 pr-2.5 pl-2 text-small-strong text-muted transition-[color,border-color,transform] duration-200 hover:-translate-y-0.5 hover:border-line hover:text-text"
                 >
                   <TechIcon name={item} />
                   {item}
@@ -37,6 +44,6 @@ export function StackSection() {
           </div>
         ))}
       </dl>
-    </section>
+    </motion.section>
   );
 }
